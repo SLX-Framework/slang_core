@@ -7,7 +7,7 @@ RegisterCommand('testhud', function(source, args)
         return
     end
 
-    if not exports['SLX']:HasPermission(src, 'mod') then
+    if not exports['slx-core']:HasPermission(src, 'mod') then
         TriggerClientEvent('hud:showNotification', src, 'Keine Berechtigung.', 'error', 3000)
         return
     end

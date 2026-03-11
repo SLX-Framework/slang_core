@@ -18,10 +18,10 @@ AddEventHandler('slx:playerLoaded', function(data)
 
     Citizen.Wait(1000)
 
-    local lp = exports['SLX']:getLocalPlayer()
+    local lp = exports['slx-core']:getLocalPlayer()
     if not lp then return end
 
-    local job = exports['SLX']:getJob() or { name = 'unemployed', label = 'Unemployed', grade = 0, salary = 0 }
+    local job = exports['slx-core']:getJob() or { name = 'unemployed', label = 'Unemployed', grade = 0, salary = 0 }
 
     localKills = lp.kills or 0
     localDeaths = lp.deaths or 0
@@ -36,8 +36,8 @@ AddEventHandler('slx:playerLoaded', function(data)
         kills = localKills,
         deaths = localDeaths,
         players = #GetActivePlayers(),
-        voiceMode = exports['SLX']:GetVoiceMode() or 2,
-        talking = exports['SLX']:IsPlayerTalking() or false,
+        voiceMode = exports['slx-core']:GetVoiceMode() or 2,
+        talking = exports['slx-core']:IsPlayerTalking() or false,
     })
 
     Citizen.Wait(500)
@@ -107,7 +107,7 @@ Citizen.CreateThread(function()
             voicePoll = voicePoll + 1
             if voicePoll >= 8 then
                 voicePoll = 0
-                local ok, vm = pcall(function() return exports['SLX']:GetVoiceMode() end)
+                local ok, vm = pcall(function() return exports['slx-core']:GetVoiceMode() end)
                 if ok and vm and vm ~= lastVoiceMode then
                     lastVoiceMode = vm
                     changed = true

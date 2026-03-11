@@ -48,7 +48,7 @@ files {
 }
 
 dependencies {
-    'SLX',
+    'slx-core',
 }
 
 server_exports {

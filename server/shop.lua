@@ -27,7 +27,7 @@ AddEventHandler('slang_core:purchaseItem', function(itemId)
         return
     end
 
-    local player = exports['SLX']:GetPlayer(src)
+    local player = exports['slx-core']:GetPlayer(src)
     if not player then
         TriggerClientEvent('slang_core:recv_purchaseResult', src, false, 'Spielerdaten nicht gefunden.')
         return
@@ -42,22 +42,22 @@ AddEventHandler('slang_core:purchaseItem', function(itemId)
         end
     end
 
-    local currentMoney = exports['SLX']:GetMoney(src)
+    local currentMoney = exports['slx-core']:GetMoney(src)
     if currentMoney < item.price then
         TriggerClientEvent('slang_core:recv_purchaseResult', src, false, 'Nicht genug Geld.')
         Notify(src, 'Nicht genug Geld! ($' .. currentMoney .. ' / $' .. item.price .. ')', 'error')
         return
     end
 
-    local removed = exports['SLX']:RemoveMoney(src, item.price)
+    local removed = exports['slx-core']:RemoveMoney(src, item.price)
     if not removed then
         TriggerClientEvent('slang_core:recv_purchaseResult', src, false, 'Geld konnte nicht abgezogen werden.')
         return
     end
 
-    exports['SLX']:GiveWeapon(src, item.id, 9999)
+    exports['slx-core']:GiveWeapon(src, item.id, 9999)
 
-    local newMoney = exports['SLX']:GetMoney(src)
+    local newMoney = exports['slx-core']:GetMoney(src)
 
     TriggerClientEvent('slang_core:recv_purchaseResult', src, true, {
         id    = item.id,

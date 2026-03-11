@@ -143,7 +143,7 @@ Citizen.CreateThread(function()
         for _, rawId in ipairs(GetPlayers()) do
             local pSrc = tonumber(rawId)
             if pSrc then
-                local player = exports['SLX']:GetPlayer(pSrc)
+                local player = exports['slx-core']:GetPlayer(pSrc)
                 if player then
                     TriggerClientEvent('slang_core:recv_statsSync', pSrc, player:GetKills() or 0, player:GetDeaths() or 0)
                 end

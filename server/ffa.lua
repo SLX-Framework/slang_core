@@ -65,7 +65,7 @@ AddEventHandler('slang_core:joinFFA', function(mapId)
     local map = GetFFAMap(mapId)
     if not map then return end
 
-    local player = exports['SLX']:GetPlayer(src)
+    local player = exports['slx-core']:GetPlayer(src)
     if player then
         ffaPlayerWeapons[src] = player:GetWeapons() or {}
     end
@@ -91,7 +91,7 @@ AddEventHandler('slang_core:leaveFFA', function()
     local savedWeapons = ffaPlayerWeapons[src] or {}
     ffaPlayerWeapons[src] = nil
 
-    local player = exports['SLX']:GetPlayer(src)
+    local player = exports['slx-core']:GetPlayer(src)
     if player and player.status and player.status.is_dead then
         player:SetStatus('is_dead', false)
     end
@@ -121,7 +121,7 @@ AddEventHandler('slang_core:requestFFArespawn', function()
     local map = GetFFAMap(mapId)
     if not map then return end
 
-    local player = exports['SLX']:GetPlayer(src)
+    local player = exports['slx-core']:GetPlayer(src)
     if player then
         player:SetStatus('is_dead', false)
     end

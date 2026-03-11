@@ -52,7 +52,7 @@ local function OpenMenu()
     if menuOpen then return end
     menuOpen = true
 
-    local lp = exports['SLX']:getLocalPlayer()
+    local lp = exports['slx-core']:getLocalPlayer()
     local playerName = lp and (GetPlayerName(PlayerId())) or 'Spieler'
     local playerGroup = lp and lp.group and lp.group.label or 'User'
     local groupName = lp and lp.group and lp.group.name or 'user'
@@ -192,7 +192,7 @@ AddEventHandler('slang_core:recv_leaderboard', function(leaderboard)
 end)
 
 RegisterCommand('+openmenu', function()
-    if not exports['SLX']:isPlayerLoaded() then return end
+    if not exports['slx-core']:isPlayerLoaded() then return end
     if exports['slang_core']:IsInFFA() then
         exports['slang_core']:SendNotification('Benutze /quitffa um die FFA Zone zu verlassen.', 'error', 3000)
         return

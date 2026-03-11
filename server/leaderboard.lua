@@ -10,7 +10,7 @@ local function LoadLeaderboard()
     end
 
     local onlineLookup = {}
-    local slxCore = exports['SLX']:getCoreObject()
+    local slxCore = exports['slx-core']:getCoreObject()
     if slxCore and slxCore.Players then
         for _, p in pairs(slxCore.Players) do
             if p and p.identifier then

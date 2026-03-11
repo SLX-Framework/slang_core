@@ -11,13 +11,13 @@ local arenaHistory = {}
 ---@param src number
 ---@return boolean
 local function IsAdmin(src)
-    return exports['SLX']:HasPermission(src, 'admin')
+    return exports['slx-core']:HasPermission(src, 'admin')
 end
 
 ---@param src number
 ---@return boolean
 local function IsAdminOrSuper(src)
-    local player = exports['SLX']:GetPlayer(src)
+    local player = exports['slx-core']:GetPlayer(src)
     if not player then return false end
     local gName = player.group
     if type(gName) == 'table' then gName = gName.name end
@@ -92,7 +92,7 @@ AddEventHandler('slang_core:startLootdrop', function(coords, duration, rewardTyp
 
                             if current >= 100 then
                                 local winnerName = pName
-                                local player = exports['SLX']:GetPlayer(pSrc)
+                                local player = exports['slx-core']:GetPlayer(pSrc)
 
                                 if player and lootdropData.rewardType == 'money' then
                                     local amount = 5000

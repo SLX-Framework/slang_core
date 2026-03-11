@@ -106,7 +106,7 @@ AddEventHandler('slang_core:recv_ffaLeft', function(teleportCoords, savedWeapons
         DoScreenFadeIn(500)
     end
 
-    local lp = exports['SLX']:getLocalPlayer()
+    local lp = exports['slx-core']:getLocalPlayer()
     if lp and lp.status then
         lp.status.is_dead = false
     end
@@ -129,7 +129,7 @@ AddEventHandler('slang_core:recv_ffaRespawn', function(coords, weapons)
         ffaWeapons = weapons
     end
 
-    local lp = exports['SLX']:getLocalPlayer()
+    local lp = exports['slx-core']:getLocalPlayer()
     if lp and lp.status then
         lp.status.is_dead = false
     end

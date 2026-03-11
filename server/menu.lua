@@ -8,7 +8,7 @@ local spawnLocks = {}
 local function HasCommandPerm(src, command)
     if src == 0 then return true end
     local requiredGroup = SlangConfig.CommandPermissions[command] or 'admin'
-    return exports['SLX']:HasPermission(src, requiredGroup)
+    return exports['slx-core']:HasPermission(src, requiredGroup)
 end
 
 ---@param src number
@@ -75,7 +75,7 @@ CreateThread(function()
 
         if not SlangConfig or not SlangConfig.SpawnPoints then goto continue end
 
-        local slxCore = exports['SLX']:getCoreObject()
+        local slxCore = exports['slx-core']:getCoreObject()
         if not slxCore or not slxCore.Players then goto continue end
 
         local counts = {}
