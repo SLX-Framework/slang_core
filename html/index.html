@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/shared.css">
+    <link rel="stylesheet" href="css/hud.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <title>CrimeLife UI</title>
+</head>
+<body>
+    <!-- ==================== HUD LAYER (always visible) ==================== -->
+    <div class="hud-container" id="hud-container">
+        <!-- TOP RIGHT: Server Info -->
+        <div class="hud-topleft">
+            <div class="hud-server-row">
+                <div class="hud-server-name">
+                    <span class="white">Crime</span><span class="accent">Life</span>
+                </div>
+                <div class="hud-divider"></div>
+                <div class="hud-id-badge">
+                    <span class="label">ID</span>
+                    <span class="value" id="player-id">0</span>
+                </div>
+            </div>
+            <div class="hud-info-row">
+                <div class="hud-info-item">
+                    <svg class="hud-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span class="hud-info-text" id="player-count">0</span>
+                </div>
+                <div class="hud-info-item">
+                    <svg class="hud-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    <span class="hud-info-text" id="player-money">$0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOP LEFT: Stats -->
+        <div class="hud-topright">
+            <div class="hud-stat-item">
+                <div class="hud-stat-icon kills-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="22" y1="12" x2="18" y2="12"/>
+                        <line x1="6" y1="12" x2="2" y2="12"/>
+                        <line x1="12" y1="6" x2="12" y2="2"/>
+                        <line x1="12" y1="22" x2="12" y2="18"/>
+                    </svg>
+                </div>
+                <div class="hud-stat-text">
+                    <span class="hud-stat-label">KILLS</span>
+                    <span class="hud-stat-value" id="player-kills">0</span>
+                </div>
+            </div>
+            <div class="hud-stat-item">
+                <div class="hud-stat-icon deaths-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a9 9 0 0 0-9 9c0 3.1 1.6 5.8 4 7.3V21h3v-2h4v2h3v-2.7c2.4-1.5 4-4.2 4-7.3a9 9 0 0 0-9-9zm-3 11a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm6 0a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>
+                    </svg>
+                </div>
+                <div class="hud-stat-text">
+                    <span class="hud-stat-label">DEATHS</span>
+                    <span class="hud-stat-value" id="player-deaths">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM LEFT: Job + Voice -->
+        <div class="hud-bottomleft">
+            <div class="hud-voice-container">
+                <div class="hud-voice-icon" id="voice-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                        <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                    </svg>
+                </div>
+                <div class="hud-voice-bars">
+                    <div class="hud-voice-bar" id="voice-bar-1"></div>
+                    <div class="hud-voice-bar" id="voice-bar-2"></div>
+                    <div class="hud-voice-bar" id="voice-bar-3"></div>
+                </div>
+            </div>
+            <div class="hud-job-container">
+                <div class="hud-job-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/>
+                    </svg>
+                </div>
+                <div class="hud-job-text">
+                    <span class="hud-job-name" id="player-job">Unemployed</span>
+                    <span class="hud-job-salary" id="player-jobgrade">$0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Squad Overlay (always visible when in squad) -->
+    <div class="squad-overlay" id="squad-overlay" style="display:none;">
+        <div class="squad-overlay-title">SQUAD</div>
+        <div class="squad-overlay-list" id="squad-overlay-list"></div>
+    </div>
+
+    <!-- Kill Feed -->
+    <div class="killfeed-container" id="killfeed-container"></div>
+
+    <!-- Notification Stack -->
+    <div class="notification-stack" id="notification-stack"></div>
+
+    <!-- Announce Banner -->
+    <div class="announce-wrapper" id="announce-wrapper">
+        <div class="announce-banner" id="announce-banner">
+            <div class="announce-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1l5 3V6L5 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/>
+                </svg>
+            </div>
+            <span class="announce-text" id="announce-text"></span>
+        </div>
+    </div>
+
+    <!-- Progressbar -->
+    <div class="progressbar-wrapper" id="progressbar-wrapper">
+        <div class="progressbar-container">
+            <div class="progressbar-label" id="progressbar-label"></div>
+            <div class="progressbar-track">
+                <div class="progressbar-fill" id="progressbar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MENU LAYER (F3 toggle) ==================== -->
+    <div class="menu-overlay" id="menu-overlay">
+        <div class="menu-aurora">
+            <div class="menu-aurora-orb menu-aurora-orb-1"></div>
+            <div class="menu-aurora-orb menu-aurora-orb-2"></div>
+        </div>
+        <div class="menu-noise"></div>
+        <div class="menu-vignette"></div>
+
+        <div class="menu-wrapper">
+            <!-- SIDEBAR -->
+            <div class="menu-sidebar">
+                <div class="menu-player-info">
+                    <div class="menu-player-avatar">
+                        <img id="menu-player-avatar-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover; border-radius:7px;">
+                        <svg id="menu-player-avatar-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                    <div class="menu-player-details">
+                        <span class="menu-player-name" id="menu-player-name">Spieler</span>
+                        <span class="menu-player-group" id="menu-player-group">User</span>
+                    </div>
+                    <button class="menu-close-btn" id="menu-close-btn">
+                        <span>ESC</span>
+                    </button>
+                </div>
+
+                <div class="menu-nav">
+                    <div class="menu-nav-category">MAIN</div>
+                    <button class="menu-nav-item active" data-tab="spawn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span>SPAWN SELECTOR</span>
+                    </button>
+                    <button class="menu-nav-item" data-tab="shop">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <path d="M16 10a4 4 0 0 1-8 0"/>
+                        </svg>
+                        <span>SHOP</span>
+                    </button>
+                    <button class="menu-nav-item" data-tab="squads">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        <span>SQUADS</span>
+                    </button>
+                    <button class="menu-nav-item" data-tab="ffa">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="22" y1="12" x2="18" y2="12"/>
+                            <line x1="6" y1="12" x2="2" y2="12"/>
+                            <line x1="12" y1="6" x2="12" y2="2"/>
+                            <line x1="12" y1="22" x2="12" y2="18"/>
+                        </svg>
+                        <span>FFA</span>
+                    </button>
+
+                    <div class="menu-nav-category">EXTRAS</div>
+                    <button class="menu-nav-item" data-tab="leaderboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 21h8m-4-4v4M6 3h12l-1 9H7L6 3z"/>
+                            <path d="M6 3C4 3 2 5 2 7s2 4 4 4"/>
+                            <path d="M18 3c2 0 4 2 4 4s-2 4-4 4"/>
+                        </svg>
+                        <span>LEADERBOARD</span>
+                    </button>
+                    <button class="menu-nav-item" data-tab="eventsystem" id="nav-eventsystem" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                        <span>EVENTSYSTEM</span>
+                    </button>
+                    <button class="menu-nav-item" data-tab="settings">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        <span>SETTINGS</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENT AREA -->
+            <div class="menu-content">
+                <div class="menu-content-header">
+                    <h2 class="menu-content-title" id="menu-content-title">SPAWN SELECTOR</h2>
+                    <div class="menu-content-line"></div>
+                </div>
+
+                <!-- Spawn Panel -->
+                <div class="menu-panel" id="panel-spawn">
+                    <div class="menu-spawn-grid" id="menu-spawn-grid"></div>
+                </div>
+
+                <!-- Shop Panel -->
+                <div class="menu-panel" id="panel-shop" style="display:none;">
+                    <div class="menu-shop-topbar">
+                        <span class="menu-shop-label">GUTHABEN</span>
+                        <span class="menu-shop-balance" id="menu-shop-balance">$0</span>
+                    </div>
+                    <div class="shop-category-label">WAFFEN</div>
+                    <div class="shop-card-grid" id="menu-shop-grid"></div>
+                </div>
+
+                <!-- Squads Panel -->
+                <div class="menu-panel" id="panel-squads" style="display:none;">
+                    <div class="squad-header">
+                        <button class="squad-create-btn" id="squad-create-btn">+ SQUAD ERSTELLEN</button>
+                    </div>
+                    <div class="squad-list" id="squad-list"></div>
+                    <div class="squad-members-panel" id="squad-members-panel" style="display:none;">
+                        <div class="squad-members-header">DEIN SQUAD</div>
+                        <div class="squad-members-list" id="squad-members-list"></div>
+                        <button class="squad-leave-btn" id="squad-leave-btn">SQUAD VERLASSEN</button>
+                    </div>
+                    <div class="squad-create-overlay" id="squad-create-overlay">
+                        <div class="squad-create-form" id="squad-create-form">
+                            <span class="squad-create-form-title">SQUAD ERSTELLEN</span>
+                            <input type="text" id="squad-name-input" placeholder="Squad Name..." maxlength="20">
+                            <input type="password" id="squad-pw-input" placeholder="Passwort (optional)">
+                            <div class="squad-create-form-actions">
+                                <button id="squad-cancel-btn">ABBRECHEN</button>
+                                <button id="squad-submit-btn">ERSTELLEN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FFA Panel -->
+                <div class="menu-panel" id="panel-ffa" style="display:none;">
+                    <div class="ffa-status" id="ffa-status" style="display:none;">
+                        <span class="ffa-status-text">Du bist in: <strong id="ffa-current-map"></strong></span>
+                        <button class="ffa-leave-btn" id="ffa-leave-btn">FFA VERLASSEN</button>
+                    </div>
+                    <div class="ffa-grid" id="ffa-grid"></div>
+                </div>
+
+                <!-- Leaderboard Panel -->
+                <div class="menu-panel" id="panel-leaderboard" style="display:none;">
+                    <div class="leaderboard-search">
+                        <input type="text" id="leaderboard-search-input" placeholder="Spieler suchen...">
+                    </div>
+                    <div class="leaderboard-header">
+                        <span class="lb-col lb-rank">#</span>
+                        <span class="lb-col lb-name">NAME</span>
+                        <span class="lb-col lb-stat">KILLS</span>
+                        <span class="lb-col lb-stat">DEATHS</span>
+                        <span class="lb-col lb-stat">K/D</span>
+                        <span class="lb-col lb-stat">XP</span>
+                        <span class="lb-col lb-stat">SPIELZEIT</span>
+                    </div>
+                    <div class="leaderboard-table" id="leaderboard-table"></div>
+                </div>
+
+                <!-- Event System Panel -->
+                <div class="menu-panel" id="panel-eventsystem" style="display:none;">
+                    <div class="event-tabs">
+                        <button class="event-tab active" data-event-type="lootdrop">LOOTDROP</button>
+                        <button class="event-tab" data-event-type="arena">1v1 ARENA</button>
+                    </div>
+
+                    <div class="event-section" id="event-lootdrop">
+                        <div class="event-lootdrop-layout">
+                            <div class="event-lootdrop-left">
+                                <div class="event-status" id="lootdrop-status">Kein aktiver Lootdrop</div>
+                                <div class="event-form" id="lootdrop-form">
+                                    <div class="event-form-row">
+                                        <label>Dauer (Sekunden)</label>
+                                        <input type="number" id="lootdrop-duration" value="60" min="10" max="600">
+                                    </div>
+                                    <div class="event-form-row">
+                                        <label>Belohnungstyp</label>
+                                        <select id="lootdrop-reward-type">
+                                            <option value="money">Geld</option>
+                                            <option value="weapon">Waffen</option>
+                                        </select>
+                                    </div>
+                                    <div class="event-form-row" id="lootdrop-money-row">
+                                        <label>Geldbetrag ($)</label>
+                                        <input type="number" id="lootdrop-money-amount" value="5000" min="100" max="1000000">
+                                    </div>
+                                    <div id="lootdrop-weapon-row" style="display:none;">
+                                        <div class="event-form-row">
+                                            <label>Waffe hinzufügen</label>
+                                            <div class="lootdrop-weapon-input-group">
+                                                <input type="text" id="lootdrop-weapon-input" placeholder="WEAPON_PISTOL">
+                                                <button class="lootdrop-weapon-add-btn" id="lootdrop-weapon-add-btn">+</button>
+                                            </div>
+                                        </div>
+                                        <div class="lootdrop-weapon-list" id="lootdrop-weapon-list"></div>
+                                    </div>
+                                    <button class="event-start-btn" id="lootdrop-start-btn">LOOTDROP STARTEN</button>
+                                    <button class="event-stop-btn" id="lootdrop-stop-btn" style="display:none;">LOOTDROP STOPPEN</button>
+                                </div>
+                                <div class="lootdrop-progress-container" id="lootdrop-progress-container" style="display:none;">
+                                    <div class="lootdrop-progress-bar">
+                                        <div class="lootdrop-progress-fill" id="lootdrop-progress-fill"></div>
+                                    </div>
+                                    <span class="lootdrop-progress-text" id="lootdrop-progress-text">0%</span>
+                                </div>
+                            </div>
+                            <div class="event-lootdrop-right" id="lootdrop-players-panel" style="display:none;">
+                                <div class="lootdrop-players-header">SPIELER IM LOOTDROP</div>
+                                <div class="lootdrop-players-list" id="lootdrop-players-list"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-section" id="event-arena" style="display:none;">
+                        <div class="event-arena-layout">
+                            <div class="event-arena-left">
+                                <div class="event-status" id="arena-status">Keine aktive Arena</div>
+                                <div class="event-form" id="arena-form">
+                                    <div class="event-form-row">
+                                        <label>Radius (Meter)</label>
+                                        <input type="number" id="arena-radius" value="30" min="10" max="100">
+                                    </div>
+                                    <button class="event-start-btn" id="arena-start-btn">ARENA STARTEN</button>
+                                    <button class="event-stop-btn" id="arena-stop-btn" style="display:none;">ARENA STOPPEN</button>
+                                    <button class="event-action-btn" id="arena-join-btn" style="display:none;">ARENA BEITRETEN</button>
+                                </div>
+                                <div class="arena-fighters" id="arena-fighters" style="display:none;">
+                                    <span class="arena-fighters-label">FIGHTERS:</span>
+                                    <span id="arena-fighter-names">Keine ausgewählt</span>
+                                </div>
+                                <div class="arena-history-section">
+                                    <button class="event-action-btn" id="arena-history-btn">KAMPF HISTORIE</button>
+                                    <div class="arena-history-list" id="arena-history-list" style="display:none;"></div>
+                                </div>
+                            </div>
+                            <div class="event-arena-right" id="arena-players" style="display:none;">
+                                <div class="arena-players-header">SPIELER IN DER ARENA</div>
+                                <div class="arena-players-list" id="arena-players-list"></div>
+                                <button class="event-action-btn" id="arena-select-fighters-btn">FIGHTER AUSWÄHLEN</button>
+                                <button class="event-start-btn" id="arena-start-fight-btn" style="display:none;">KAMPF STARTEN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Panel -->
+                <div class="menu-panel" id="panel-settings" style="display:none;">
+                    <div class="menu-settings-list" id="menu-settings-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/hud.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>
